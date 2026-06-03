@@ -1,0 +1,8 @@
+{% load core_tags %}
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+  <div style="display:flex;justify-content:center;gap:12px;margin:32px 0 0;">
+    {% if page_obj.has_previous %}<a class="btn-secondary" href="{% query_transform page=page_obj.previous_page_number %}">Назад</a>{% endif %}
+    <span class="muted" style="align-self:center;">Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="btn-secondary" href="{% query_transform page=page_obj.next_page_number %}">Вперед</a>{% endif %}
+  </div>
+{% endif %}

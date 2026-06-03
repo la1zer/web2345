@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}FITCLUB — Тарифы{% endblock %}
+{% block content %}
+<div class="page-heading" style="text-align:center;">
+  <h1>Тарифы и абонементы</h1>
+  <p>Выберите подходящий тариф и начните тренироваться уже сегодня</p>
+</div>
+
+<div class="pricing-grid">
+  {% for plan in plans %}
+    <article class="pricing-card {% if plan.ui.recommended %}is-featured{% endif %}">
+      {% if plan.ui.recommended %}<div class="pricing-badge">Рекомендуем</div>{% endif %}
+      <h3>{{ plan.title|upper }}</h3>
+      <div class="pricing-price">{{ plan.price|floatformat:0 }} ₽<br><small>{{ plan.ui.price_suffix|default:'в месяц' }}</small></div>
+      <ul class="pricing-list">
+        {% for feature in plan.ui.features %}
+          <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+      <a class="pricing-action {% if plan.ui.recommended %}btn{% else %}btn-muted{% endif %}" href="{% url 'memberships:buy' plan.slug %}">Купить</a>
+    </article>
+  {% endfor %}
+</div>
+
+<div class="faq-wrap">
+  <h2 class="faq-title">Часто задаваемые вопросы</h2>
+  <div class="faq-stack">
+    {% for question, answer in faq_items %}
+      <div class="faq-item" data-faq-item>
+        <button class="faq-trigger" type="button" data-faq-trigger>{{ question }}</button>
+        <div class="faq-body" data-faq-body>
+          <p>{{ answer }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}FITCLUB — Тренеры{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <h1>Наши тренеры</h1>
+  <p>Профессионалы с многолетним опытом, готовые помочь вам достичь ваших целей</p>
+  <div class="detail-actions mt-24"><a class="btn" href="{% url 'trainers:add' %}">Добавить тренера</a></div>
+</div>
+
+<div class="trainer-grid">
+  {% for trainer in page_obj %}
+    <article class="trainer-card">
+      <div class="trainer-card-media">
+        <img src="{{ trainer.ui.list_image_url }}" alt="{{ trainer.full_name }}">
+      </div>
+      <div class="trainer-card-body">
+        <h3>{{ trainer.full_name }}</h3>
+        <p class="muted">{{ trainer.ui.experience_label }}</p>
+        <div class="trainer-tags">
+          {% for tag in trainer.ui.tags %}
+            <span class="trainer-tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <p class="muted">{{ trainer.club.name }}</p>
+        <div class="trainer-card-actions"><a class="btn-ghost" href="{{ trainer.get_absolute_url }}">Подробнее ›</a><a class="btn-muted" href="{% url 'trainers:edit' trainer.slug %}">Редактировать</a><a class="btn-danger" href="{% url 'trainers:delete' trainer.slug %}">Удалить</a></div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="no-results">Активных тренеров пока нет.</div>
+  {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' with page_obj=page_obj %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Редактирование профиля{% endblock %}
+{% block content %}
+<div class="generic-card">
+  <h1>Редактирование профиля</h1>
+  <form class="generic-form" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% for field in user_form %}
+      <label>{{ field.label_tag }}{{ field }}{% if field.errors %}<div class="form-errors">{{ field.errors }}</div>{% endif %}</label>
+    {% endfor %}
+    {% for field in profile_form %}
+      <label>{{ field.label_tag }}{{ field }}{% if field.errors %}<div class="form-errors">{{ field.errors }}</div>{% endif %}</label>
+    {% endfor %}
+    <button class="btn" type="submit">Сохранить</button>
+  </form>
+</div>
+{% endblock %}

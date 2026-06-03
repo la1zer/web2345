@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Запись на тренировку — FITCLUB{% endblock %}
+{% block content %}
+<div class="generic-card">
+  <a class="back-link" href="{{ back_url }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M21 12H9"/></svg>
+    Назад к расписанию
+  </a>
+  <h1 class="page-title">Запись на тренировку</h1>
+  <p class="page-subtitle">{{ slot.title }} · {{ slot.start_at|date:"j E H:i" }} · {{ slot.trainer.full_name }}</p>
+  <div class="schedule-book-meta">
+    <div class="widget-card"><strong>Клуб</strong><span class="widget-item-meta">{{ slot.club.name }}</span></div>
+    <div class="widget-card"><strong>Зал</strong><span class="widget-item-meta">{{ slot.hall_name }}</span></div>
+    <div class="widget-card"><strong>Свободно мест</strong><span class="widget-item-meta">{{ free_places }} из {{ slot.capacity }}</span></div>
+  </div>
+  <form method="post" class="booking-form mt-24">
+    {% csrf_token %}
+    {% for field in form %}
+      <div class="form-row">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <div class="schedule-book-actions mt-24">
+      <button class="btn" type="submit">Подтвердить запись</button>
+      <a class="btn-muted" href="{{ back_url }}">Вернуться назад</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

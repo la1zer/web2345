@@ -1,0 +1,180 @@
+{% load static core_tags %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FITCLUB{% endblock %}</title>
+  <script>
+    (function () {
+      try {
+        var enabled = localStorage.getItem('fitclub_a11y_enabled') === '1';
+        var mobilePreview = localStorage.getItem('fitclub_mobile_preview') === '1';
+        document.documentElement.classList.toggle('a11y-enabled', enabled);
+        document.documentElement.classList.toggle('mobile-preview', mobilePreview);
+        document.documentElement.dataset.a11y = enabled ? 'on' : 'off';
+        document.documentElement.dataset.mobilePreview = mobilePreview ? 'on' : 'off';
+      } catch (error) {
+        document.documentElement.dataset.a11y = 'off';
+        document.documentElement.dataset.mobilePreview = 'off';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <script defer src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+<div class="site-app">
+<header class="site-header">
+  <div class="site-width header-inner">
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8.2 8.2 6 11 8.8 8.8 11z"/>
+          <path d="M13 15.2 15.2 13 18 15.8 15.8 18z"/>
+          <path d="m11 8.8 4.2 4.2"/>
+          <path d="m8.8 11 4.2 4.2"/>
+          <path d="m4.8 14.5 4.7-4.7"/>
+          <path d="m14.5 19.2 4.7-4.7"/>
+        </svg>
+      </span>
+      <span class="brand-wordmark"><span class="brand-fit">FIT</span><span class="brand-club">CLUB</span></span>
+    </a>
+
+    <nav class="main-nav">
+      <a class="{% active_menu 'clubs:list' %}" href="{% url 'clubs:list' %}">Клубы</a>
+      <a class="{% active_menu 'schedule:list' %}" href="{% url 'schedule:list' %}">Расписание</a>
+      <a class="{% active_menu 'memberships:list' %}" href="{% url 'memberships:list' %}">Тарифы</a>
+      <a class="{% active_menu 'trainers:list' %}" href="{% url 'trainers:list' %}">Тренеры</a>
+    </nav>
+
+    <div class="header-user">
+      <button class="a11y-toggle" type="button" data-a11y-toggle aria-pressed="false" aria-label="Переключить версию для слабовидящих">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span class="a11y-toggle-text" data-a11y-toggle-text>Версия</span>
+      </button>
+      <button class="a11y-toggle phone-toggle" type="button" data-mobile-toggle aria-pressed="false" aria-label="Переключить телефонную версию">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2.5" width="10" height="19" rx="2.4"/>
+          <path d="M10 5.5h4"/>
+          <circle cx="12" cy="18.2" r="0.8" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="a11y-toggle-text" data-mobile-toggle-text>Телефон</span>
+      </button>
+      {% if user.is_authenticated %}
+        <a class="user-link {% active_menu 'accounts:profile' %}" href="{% url 'accounts:profile' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="10" cy="7" r="4"/>
+            <path d="M20 8v6"/>
+            <path d="M23 11h-6"/>
+          </svg>
+          Пользователь
+        </a>
+        <a class="logout-link" href="{% url 'logout' %}" aria-label="Выход">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="m16 17 5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+        </a>
+      {% else %}
+        <a class="user-link {% active_menu 'login' %}" href="{% url 'login' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="10" cy="7" r="4"/>
+          </svg>
+          Гость
+        </a>
+        <a class="header-register" href="{% url 'accounts:register' %}">Регистрация</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+
+{% if messages %}
+  <div class="site-width messages">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% block fullwidth %}{% endblock %}
+
+<main class="page-section {% block main_class %}{% endblock %}">
+  <div class="site-width">
+    {% block content %}{% endblock %}
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-width footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="{% url 'home' %}">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8.2 8.2 6 11 8.8 8.8 11z"/>
+              <path d="M13 15.2 15.2 13 18 15.8 15.8 18z"/>
+              <path d="m11 8.8 4.2 4.2"/>
+              <path d="m8.8 11 4.2 4.2"/>
+              <path d="m4.8 14.5 4.7-4.7"/>
+              <path d="m14.5 19.2 4.7-4.7"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark"><span class="brand-fit" style="color:#fff;">FIT</span><span class="brand-club">CLUB</span></span>
+        </a>
+        <p>Сеть современных фитнес-клубов с профессиональными тренерами и передовым оборудованием.</p>
+      </div>
+      <div>
+        <h3 class="footer-title">Навигация</h3>
+        <div class="footer-links">
+          <a href="{% url 'clubs:list' %}">Клубы</a>
+          <a href="{% url 'schedule:list' %}">Расписание</a>
+          <a href="{% url 'memberships:list' %}">Тарифы</a>
+          <a href="{% url 'trainers:list' %}">Тренеры</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-title">Контакты</h3>
+        <div class="footer-links">
+          <span class="footer-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.61 2.63a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.45-1.27a2 2 0 0 1 2.11-.45c.85.28 1.73.49 2.63.61A2 2 0 0 1 22 16.92z"/></svg>
+            +7 (495) 123-45-67
+          </span>
+          <span class="footer-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            info@fitclub.ru
+          </span>
+          <span class="footer-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Москва, ул. Тверская, 10
+          </span>
+        </div>
+      </div>
+      <div>
+        <h3 class="footer-title">Режим работы</h3>
+        <div class="footer-links">
+          <span class="footer-line">Пн-Пт: 6:00 — 23:00</span>
+          <span class="footer-line">Суббота: 8:00 — 22:00</span>
+          <span class="footer-line">Воскресенье: 9:00 — 21:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% current_year %} FITCLUB. Все права защищены.</span>
+      <div class="footer-bottom-links">
+        <a href="{% url 'privacy_policy' %}">Политика конфиденциальности</a>
+        <a href="{% url 'user_agreement' %}">Пользовательское соглашение</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+</body>
+</html>

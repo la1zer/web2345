@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Выход из аккаунта — FITCLUB{% endblock %}
+{% block content %}
+<div class="generic-card auth-card">
+  {% if user.is_authenticated %}
+    <h1>Выход из аккаунта</h1>
+    <p class="muted">Подтвердите выход из личного кабинета.</p>
+    <form method="post" class="stack-md mt-24">
+      {% csrf_token %}
+      <div class="inline-actions">
+        <button class="btn" type="submit">Выйти</button>
+        <a class="btn-outline" href="{% url 'accounts:profile' %}">Остаться в аккаунте</a>
+      </div>
+    </form>
+  {% else %}
+    <h1>Вы уже вышли</h1>
+    <p class="muted">Сессия завершена. Вы можете вернуться на главную страницу или снова войти в аккаунт.</p>
+    <div class="inline-actions mt-24">
+      <a class="btn" href="{% url 'home' %}">На главную</a>
+      <a class="btn-outline" href="{% url 'login' %}">Войти</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

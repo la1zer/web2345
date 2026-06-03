@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Мои абонементы{% endblock %}
+{% block content %}
+<h1>Мои абонементы</h1>
+<img class="design-inline" src="/static/designs/LC1.svg" alt="Дизайн личного кабинета">
+<div class="grid cols-2">
+  {% for membership in memberships %}
+    <article class="card">
+      <h3>{{ membership.membership_plan.title }}</h3>
+      <p>{{ membership.membership_plan.club.name }}</p>
+      <p>{{ membership.start_date }} — {{ membership.end_date }}</p>
+      <p>Осталось посещений: {{ membership.remaining_visits }}</p>
+    </article>
+  {% empty %}<p>Абонементов пока нет.</p>{% endfor %}
+</div>
+{% endblock %}

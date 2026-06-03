@@ -1,0 +1,8 @@
+Django==5.2.12
+Pillow==12.1.1
+reportlab==4.4.9
+django-debug-toolbar==6.2.0
+psycopg[binary]==3.2.10
+django-simple-history==3.10.1
+django-import-export==4.3.9
+openpyxl==3.1.5

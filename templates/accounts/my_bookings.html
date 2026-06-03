@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Мои записи{% endblock %}
+{% block content %}
+<h1>Мои записи</h1>
+<img class="design-inline" src="/static/designs/LC2.svg" alt="Дизайн личного кабинета">
+<div class="grid cols-2">
+  {% for booking in bookings %}
+    <article class="card">
+      <h3>{{ booking.schedule_slot.title }}</h3>
+      <p>{{ booking.schedule_slot.start_at|date:"d.m.Y H:i" }}</p>
+      <p>{{ booking.schedule_slot.trainer.full_name }} · {{ booking.schedule_slot.club.name }}</p>
+      <p>Статус: {{ booking.get_status_display }}</p>
+      {% if booking.status != 'canceled' %}<a class="btn btn-danger" href="{% url 'schedule:cancel' booking.pk %}">Отменить</a>{% endif %}
+    </article>
+  {% empty %}<p>Записей пока нет.</p>{% endfor %}
+</div>
+{% endblock %}

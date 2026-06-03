@@ -1,0 +1,1841 @@
+:root {
+  --bg: #f5f5f6;
+  --surface: #ffffff;
+  --surface-soft: #f8f8f8;
+  --line: #d8dadd;
+  --line-dark: #b8bcc3;
+  --text: #161c2d;
+  --muted: #7e8697;
+  --orange: #ff6400;
+  --orange-dark: #e55900;
+  --orange-soft: #fff0e8;
+  --navy: #1b2740;
+  --green: #10b981;
+  --green-soft: #d8f7ea;
+  --yellow: #ffb349;
+  --yellow-soft: #fff2da;
+  --red: #ff5a57;
+  --red-soft: #ffe5e4;
+  --shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img { max-width: 100%; display: block; }
+button, input, select, textarea {
+  font: inherit;
+}
+
+.site-width {
+  width: min(1276px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.page-section {
+  padding: 38px 0 0;
+  min-height: calc(100vh - 72px - 275px);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,0.98);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--orange);
+  color: #fff;
+}
+
+.brand-icon svg { width: 18px; height: 18px; }
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-fit { color: #1e2432; }
+.brand-club { color: var(--orange); }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.main-nav a {
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #555f73;
+  font-size: 14px;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.main-nav a:hover {
+  background: #f3f4f6;
+  color: var(--text);
+}
+
+.main-nav a.active {
+  background: #fff1ea;
+  color: var(--orange);
+  font-weight: 600;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 24px;
+}
+
+.user-link,
+.logout-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2d3340;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.logout-link { color: #6c7380; }
+.user-link svg,
+.logout-link svg,
+.meta-icon svg,
+.tab-icon svg,
+.club-line svg,
+.training-meta svg,
+.detail-section-title svg,
+.footer-line svg,
+.stats-card-icon svg,
+.cta-badge svg,
+.advantage-icon svg,
+.back-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.messages { margin: 18px auto 0; }
+.message {
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: #243057;
+}
+.message.success { background: #e7f8ee; color: #0f5132; }
+.message.warning { background: #fff3d6; color: #7a4a00; }
+.message.info { background: #e7f0ff; color: #234d92; }
+
+.hero-banner {
+  position: relative;
+  min-height: 676px;
+  background: linear-gradient(90deg, rgba(17, 21, 32, 0.48) 0%, rgba(17, 21, 32, 0.18) 32%, rgba(17, 21, 32, 0.04) 70%), url('../img/hero-bg.png') center/cover no-repeat;
+}
+
+.hero-inner {
+  height: 676px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-content {
+  width: 560px;
+  color: #fff;
+}
+
+.cta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 110, 33, 0.7);
+  color: #fff;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.hero-content h1 {
+  margin: 0 0 26px;
+  color: var(--orange);
+  font-size: 62px;
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.hero-copy {
+  width: 490px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  color: #fbfbfb;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.hero-actions,
+.inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-actions { margin-top: 20px; }
+.hero-stats {
+  margin-top: 18px;
+  width: 480px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.hero-stat {
+  padding: 15px 22px;
+}
+.hero-stat strong {
+  display: block;
+  color: var(--orange);
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.hero-stat span {
+  color: rgba(255,255,255,0.92);
+  font-size: 14px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 54px;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.page-subtitle,
+.section-subtitle {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 46px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #202736;
+}
+.section-link:hover { color: var(--orange); }
+
+.home-section { padding: 64px 0 0; }
+.home-section--alt {
+  position: relative;
+  left: 50%;
+  right: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: 72px;
+  padding: 78px 0;
+  background: #eef0f2;
+}
+.home-section--cta {
+  padding: 96px 0 110px;
+  text-align: center;
+}
+.home-section--cta p {
+  width: 560px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.workout-card,
+.trainer-card,
+.pricing-card,
+.stats-card,
+.club-row,
+.filter-shell,
+.schedule-item,
+.dashboard-shell,
+.detail-card,
+.achievement-card,
+.training-list-card,
+.sidebar-card,
+.faq-item,
+.auth-card,
+.generic-card {
+  border: 1px solid var(--line-dark);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.9);
+}
+
+.workout-card {
+  overflow: hidden;
+  background: #fff;
+}
+
+.workout-card-media {
+  position: relative;
+  height: 248px;
+  background: #ddd;
+}
+.workout-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+.workout-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--orange);
+}
+.workout-badge.workout-badge--empty { background: #ff8b5b; }
+.workout-card-body { padding: 18px 20px 20px; }
+.small-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 700;
+}
+.workout-card h3 {
+  margin: 0 0 14px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+.workout-meta,
+.training-meta {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.workout-meta-line,
+.training-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px;
+  padding-top: 26px;
+}
+
+.advantage-card {
+  min-height: 154px;
+  padding: 28px 24px;
+  border: 1px solid var(--line-dark);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.advantage-icon,
+.stats-card-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  margin-bottom: 20px;
+}
+.advantage-card h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+}
+.advantage-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.page-heading {
+  margin-bottom: 34px;
+}
+.page-heading h1 {
+  margin: 0;
+  font-size: 58px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.page-heading p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.stack-lg > * + * { margin-top: 18px; }
+
+.club-row {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  overflow: hidden;
+}
+.club-row-media {
+  min-height: 420px;
+}
+.club-row-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.club-row-body {
+  padding: 34px 42px;
+}
+.club-row-body h2 {
+  margin: 8px 0 22px;
+  font-size: 38px;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.club-lines { display: grid; gap: 14px; }
+.club-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 20px;
+}
+.club-line--accent { color: var(--orange); }
+
+.btn,
+.btn-secondary,
+.btn-muted,
+.btn-outline,
+.btn-ghost,
+.btn-disabled {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn:hover,
+.btn-secondary:hover,
+.btn-outline:hover,
+.btn-muted:hover,
+.btn-ghost:hover { transform: translateY(-1px); }
+.btn {
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 10px 16px rgba(255, 100, 0, 0.18);
+}
+.btn:hover { background: var(--orange-dark); }
+.btn-secondary {
+  background: #fff;
+  color: #1b2231;
+}
+.btn-secondary:hover { background: #f7f7f8; }
+.btn-outline {
+  border-color: #2f3645;
+  color: #1f2634;
+  background: transparent;
+}
+.btn-outline:hover { background: #f8f9fb; }
+.btn-muted {
+  background: #e8e8ea;
+  color: #262d3a;
+}
+.btn-muted:hover { background: #dddddf; }
+.btn-disabled,
+.btn[disabled] {
+  background: #f4b08b;
+  color: #fff;
+  cursor: not-allowed;
+}
+.btn-ghost {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--orange);
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.filter-shell {
+  padding: 22px 22px 16px;
+}
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.filter-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.filter-reset {
+  color: var(--muted);
+  font-size: 14px;
+}
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.filter-field label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.filter-field select,
+.filter-field input,
+.auth-form input,
+.auth-form textarea,
+.auth-form select,
+.generic-form input,
+.generic-form textarea,
+.generic-form select {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #d9dbe0;
+  border-radius: 14px;
+  background: #fafafa;
+  color: #202738;
+}
+.filter-field textarea,
+.auth-form textarea,
+.generic-form textarea { min-height: 120px; padding: 16px; resize: vertical; }
+
+.found-label {
+  margin: 26px 0 18px;
+  color: #4e5565;
+  font-size: 18px;
+}
+.schedule-stack > * + * { margin-top: 16px; }
+
+.schedule-item {
+  display: grid;
+  grid-template-columns: 125px 1.3fr 0.9fr 0.75fr 130px;
+  gap: 18px;
+  align-items: center;
+  padding: 18px 22px;
+}
+
+.schedule-time {
+  border-right: 1px solid #ebecef;
+  padding-right: 20px;
+}
+.schedule-time small,
+.schedule-time span {
+  display: block;
+  color: var(--muted);
+}
+.schedule-time small { font-size: 13px; margin-bottom: 4px; }
+.schedule-time strong { display: block; font-size: 26px; line-height: 1.1; margin-bottom: 6px; }
+.schedule-time span { font-size: 14px; }
+
+.schedule-main h3 {
+  margin: 0 0 10px;
+  font-size: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.schedule-main h3::after {
+  content: '›';
+  color: #202938;
+  font-size: 28px;
+  line-height: 1;
+}
+.schedule-main .small-tag { margin-bottom: 12px; }
+.schedule-main .training-meta { font-size: 14px; }
+
+.level-chip {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 150px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+}
+.level-chip--beginner { background: var(--green-soft); color: #0d7d55; border-color: #4ccf96; }
+.level-chip--middle { background: var(--yellow-soft); color: #a45800; border-color: #f0b243; }
+.level-chip--pro { background: var(--red-soft); color: #d13030; border-color: #ff7070; }
+
+.schedule-secondary {
+  display: grid;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.schedule-availability {
+  text-align: right;
+}
+.schedule-availability strong {
+  display: block;
+  color: var(--green);
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.schedule-availability.schedule-availability--empty strong { color: var(--red); }
+.schedule-availability span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 42px;
+  margin-top: 34px;
+}
+.pricing-card {
+  position: relative;
+  padding: 42px 28px 28px;
+}
+.pricing-card.is-featured {
+  border-color: var(--orange);
+  box-shadow: 0 14px 28px rgba(255, 100, 0, 0.12);
+}
+.pricing-card h3 {
+  margin: 0;
+  text-align: center;
+  font-size: 42px;
+  line-height: 1;
+}
+.pricing-price {
+  margin: 12px 0 26px;
+  text-align: center;
+  color: var(--orange);
+  font-size: 30px;
+  font-weight: 800;
+}
+.pricing-price small {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.pricing-list {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pricing-list li::before {
+  content: '✓';
+  color: #22c55e;
+  font-weight: 800;
+}
+.pricing-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.faq-wrap {
+  width: 760px;
+  margin: 40px auto 0;
+}
+.faq-title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 42px;
+}
+.faq-stack > * + * { margin-top: 12px; }
+.faq-item { overflow: hidden; }
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.faq-trigger::after {
+  content: '⌄';
+  color: var(--muted);
+  font-size: 18px;
+}
+.faq-item.is-open .faq-trigger::after { transform: rotate(180deg); }
+.faq-body {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 24px;
+  color: var(--muted);
+  transition: max-height 0.22s ease, padding-bottom 0.22s ease;
+}
+.faq-item.is-open .faq-body { padding-bottom: 22px; }
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px;
+}
+.trainer-card {
+  overflow: hidden;
+  background: #fff;
+}
+.trainer-card-media {
+  height: 430px;
+  background: #e3e4e8;
+}
+.trainer-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.trainer-card-body { padding: 16px 18px 18px; }
+.trainer-card h3 { margin: 0 0 6px; font-size: 28px; }
+.trainer-card p { margin: 0; }
+.trainer-card .muted { color: var(--muted); font-size: 14px; }
+.trainer-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 16px; }
+.trainer-tag {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7384;
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 318px;
+  gap: 24px;
+}
+.detail-column > * + * { margin-top: 18px; }
+.detail-card,
+.achievement-card,
+.training-list-card,
+.sidebar-card { padding: 26px 28px; }
+.detail-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 168px;
+}
+.detail-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.detail-card h1 { margin: 0 0 8px; font-size: 52px; line-height: 1.08; letter-spacing: -0.03em; }
+.detail-card .muted { color: var(--muted); font-size: 18px; }
+.detail-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 22px;
+}
+.certificate-list,
+.training-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+.certificate-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 18px;
+}
+.certificate-list li::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.certificate-list li:last-child::before { background: var(--green); }
+.training-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 18px;
+  border-radius: 14px;
+  background: #f7f7f8;
+}
+.training-list strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.training-list span {
+  color: var(--muted);
+  font-size: 15px;
+}
+.sidebar-card h2 { margin: 0 0 18px; font-size: 22px; }
+.sidebar-meta { display: grid; gap: 16px; margin-bottom: 24px; }
+.sidebar-meta-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.sidebar-meta-item strong,
+.sidebar-meta-item span { font-size: 17px; line-height: 1.45; }
+
+.dashboard-hero {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  margin: 30px 0 34px;
+}
+.stats-card {
+  padding: 22px 28px;
+  min-height: 128px;
+}
+.stats-card-icon { margin-bottom: 16px; }
+.stats-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.stats-card strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+}
+.dashboard-shell { overflow: hidden; }
+.dashboard-tabs {
+  display: flex;
+  gap: 28px;
+  padding: 16px 20px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+.dashboard-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 14px;
+  border: 0;
+  background: transparent;
+  color: #677082;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dashboard-tab.is-active {
+  color: var(--orange);
+  box-shadow: inset 0 -2px 0 var(--orange);
+}
+.dashboard-panel {
+  padding: 26px 18px 18px;
+}
+.booking-row {
+  display: grid;
+  grid-template-columns: 1.05fr 0.7fr 0.95fr 170px 140px;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 18px;
+  border: 1px solid var(--line-dark);
+  border-radius: 16px;
+  background: #fff;
+}
+.booking-stack > * + * { margin-top: 12px; }
+.booking-row h3 { margin: 0 0 8px; font-size: 18px; }
+.booking-row .muted,
+.membership-grid .muted,
+.progress-label { color: var(--muted); font-size: 15px; }
+.booking-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: #1a8c62;
+  font-size: 12px;
+  font-weight: 700;
+}
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 34px 16px 10px;
+}
+.membership-grid strong { display: block; font-size: 18px; margin-top: 4px; }
+.membership-cta { padding: 16px; }
+.progress-card {
+  padding: 10px 14px 0;
+}
+.progress-title { margin: 0 0 12px; font-size: 20px; }
+.progress-chart {
+  width: 100%;
+  height: 280px;
+  margin-bottom: 22px;
+  border-left: 1px solid #b6bcc8;
+  border-bottom: 1px solid #b6bcc8;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e3e5ea;
+  overflow: hidden;
+}
+.progress-track span {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+}
+.progress-value { text-align: right; color: var(--orange); font-weight: 700; }
+
+.auth-card,
+.generic-card {
+  width: 560px;
+  margin: 40px auto 0;
+  padding: 32px;
+}
+.auth-card h1,
+.generic-card h1 { margin: 0 0 20px; font-size: 40px; }
+.auth-form,
+.generic-form { display: grid; gap: 16px; }
+.form-errors { color: #c62828; font-size: 13px; }
+
+.schedule-book-card,
+.membership-buy-card {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.site-footer {
+  margin-top: 78px;
+  background: var(--navy);
+  color: #f5f8ff;
+}
+.footer-inner {
+  padding: 56px 0 26px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 0.9fr 0.9fr;
+  gap: 48px;
+}
+.footer-brand p,
+.footer-links a,
+.footer-line,
+.footer-bottom a,
+.footer-bottom span {
+  color: rgba(245, 248, 255, 0.68);
+}
+.footer-brand p { margin: 18px 0 0; line-height: 1.6; font-size: 15px; }
+.footer-title { margin: 0 0 18px; font-size: 22px; }
+.footer-links { display: grid; gap: 14px; }
+.footer-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer-bottom-links {
+  display: flex;
+  gap: 42px;
+}
+
+.hidden { display: none !important; }
+.muted { color: var(--muted); }
+.text-right { text-align: right; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mb-0 { margin-bottom: 0; }
+.no-results { padding: 24px; color: var(--muted); }
+
+.header-register {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #fff1ea;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header-register:hover {
+  background: #ffe7da;
+}
+
+.guest-note {
+  margin-top: 18px;
+  width: 500px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-list {
+  flex: 1 1 auto;
+}
+
+.pricing-action {
+  width: 224px;
+  margin: 0 auto;
+}
+
+.trainer-grid--compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.trainer-card--compact .trainer-card-body {
+  padding: 14px 16px 16px;
+}
+
+.trainer-card-media--compact {
+  height: 260px;
+}
+
+.detail-card--club {
+  align-items: stretch;
+}
+
+.detail-club-image {
+  width: 280px;
+  min-width: 280px;
+  height: 220px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.detail-copy {
+  line-height: 1.7;
+}
+
+.generic-card--wide {
+  width: 100%;
+  max-width: 980px;
+}
+
+.legal-copy {
+  display: grid;
+  gap: 10px;
+  color: #4f5869;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.legal-copy h2 {
+  margin: 12px 0 0;
+  color: #202738;
+  font-size: 24px;
+}
+
+.site-footer .footer-bottom a:hover,
+.site-footer .footer-links a:hover {
+  color: #ffffff;
+}
+
+/* ---- fitclub v3 fixes ---- */
+.workout-meta-line svg,
+.workout-meta svg,
+.training-meta svg,
+.schedule-book-meta svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+
+.hero-banner {
+  background-position: center center;
+}
+
+.hero-content {
+  width: 580px;
+  padding-top: 10px;
+}
+
+.hero-copy {
+  width: 520px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.hero-stats {
+  width: 520px;
+}
+
+.workout-card-media {
+  height: 184px;
+}
+
+.workout-card h3 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.workout-meta,
+.training-meta {
+  font-size: 14px;
+}
+
+.pricing-card {
+  min-height: 590px;
+}
+
+.pricing-card h3 {
+  font-size: 28px;
+}
+
+.pricing-price {
+  font-size: 26px;
+}
+
+.pricing-action {
+  display: flex;
+  align-self: center;
+  width: 224px;
+  margin: 0 auto;
+}
+
+.trainer-card-media {
+  background: #eceef2;
+}
+
+.trainer-card-media img,
+.detail-avatar {
+  object-position: center top;
+}
+
+.schedule-book-card--rich {
+  width: 100%;
+  max-width: 860px;
+  padding: 34px 36px;
+}
+
+.schedule-book-layout {
+  display: grid;
+  gap: 24px;
+}
+
+.schedule-book-copy h1 {
+  margin-bottom: 10px;
+}
+
+.schedule-book-subtitle {
+  margin-bottom: 18px;
+  font-size: 18px;
+}
+
+.schedule-book-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.schedule-book-meta-item {
+  padding: 16px 18px;
+  border: 1px solid var(--line-dark);
+  border-radius: 16px;
+  background: #fafafb;
+}
+
+.schedule-book-meta-item small {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.schedule-book-meta-item strong {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.schedule-book-form {
+  gap: 18px;
+}
+
+.schedule-book-form textarea {
+  min-height: 148px;
+}
+
+.schedule-book-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.schedule-book-actions > * {
+  flex: 1 1 0;
+}
+
+
+/* Accessibility toggle button */
+.a11y-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-dark);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.a11y-toggle:hover {
+  background: #f3f4f6;
+}
+
+.a11y-toggle svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+.a11y-toggle-text {
+  display: inline-block;
+}
+
+.a11y-toggle.is-active {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
+}
+
+/* Accessibility mode */
+html.a11y-enabled {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #ffffff;
+  --line: #111111;
+  --line-dark: #111111;
+  --text: #000000;
+  --muted: #111111;
+  --orange: #000000;
+  --orange-dark: #000000;
+  --orange-soft: #ffffff;
+  --navy: #000000;
+  --green: #000000;
+  --green-soft: #ffffff;
+  --yellow: #000000;
+  --yellow-soft: #ffffff;
+  --red: #000000;
+  --red-soft: #ffffff;
+}
+
+html.a11y-enabled body {
+  background: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.65;
+}
+
+html.a11y-enabled a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+html.a11y-enabled .site-header,
+html.a11y-enabled .site-footer {
+  background: #000000;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+html.a11y-enabled .main-nav a,
+html.a11y-enabled .user-link,
+html.a11y-enabled .logout-link,
+html.a11y-enabled .header-register,
+html.a11y-enabled .footer-links a,
+html.a11y-enabled .footer-line,
+html.a11y-enabled .footer-bottom a,
+html.a11y-enabled .footer-bottom span,
+html.a11y-enabled .footer-title,
+html.a11y-enabled .footer-brand p,
+html.a11y-enabled .brand-fit,
+html.a11y-enabled .brand-club {
+  color: #ffffff !important;
+}
+
+html.a11y-enabled .main-nav a:hover,
+html.a11y-enabled .main-nav a.active,
+html.a11y-enabled .user-link.active,
+html.a11y-enabled .a11y-toggle,
+html.a11y-enabled .btn-primary,
+html.a11y-enabled .btn-secondary,
+html.a11y-enabled .btn-outline,
+html.a11y-enabled .btn-muted,
+html.a11y-enabled .workout-badge,
+html.a11y-enabled .tab-button.is-active {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+html.a11y-enabled .a11y-toggle.is-active {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+html.a11y-enabled .btn-secondary,
+html.a11y-enabled .btn-outline,
+html.a11y-enabled .btn-muted,
+html.a11y-enabled .a11y-toggle,
+html.a11y-enabled .tab-button,
+html.a11y-enabled .main-nav a,
+html.a11y-enabled .user-link,
+html.a11y-enabled .logout-link,
+html.a11y-enabled input,
+html.a11y-enabled select,
+html.a11y-enabled textarea {
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+html.a11y-enabled .hero-banner {
+  min-height: auto;
+  background: #ffffff !important;
+  border-bottom: 2px solid #000000;
+}
+
+html.a11y-enabled .hero-inner {
+  height: auto;
+  min-height: 0;
+  padding: 56px 0;
+}
+
+html.a11y-enabled .hero-content,
+html.a11y-enabled .hero-copy,
+html.a11y-enabled .cta-badge,
+html.a11y-enabled .hero-stat,
+html.a11y-enabled .stats-card,
+html.a11y-enabled .advantage-card,
+html.a11y-enabled .club-card,
+html.a11y-enabled .trainer-card,
+html.a11y-enabled .workout-card,
+html.a11y-enabled .membership-card,
+html.a11y-enabled .faq-item,
+html.a11y-enabled .detail-card,
+html.a11y-enabled .profile-overview-card,
+html.a11y-enabled .profile-tab-card,
+html.a11y-enabled .schedule-card,
+html.a11y-enabled .content-card,
+html.a11y-enabled .auth-card,
+html.a11y-enabled .schedule-book-meta-item {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+
+html.a11y-enabled .hero-content h1,
+html.a11y-enabled .page-title,
+html.a11y-enabled h1,
+html.a11y-enabled h2,
+html.a11y-enabled h3,
+html.a11y-enabled h4,
+html.a11y-enabled h5,
+html.a11y-enabled h6,
+html.a11y-enabled .section-title,
+html.a11y-enabled .footer-title,
+html.a11y-enabled .detail-section-title,
+html.a11y-enabled .stats-card-value,
+html.a11y-enabled .club-title,
+html.a11y-enabled .trainer-name,
+html.a11y-enabled .membership-name,
+html.a11y-enabled .workout-title,
+html.a11y-enabled .profile-value {
+  color: #000000 !important;
+}
+
+html.a11y-enabled .hero-copy,
+html.a11y-enabled .page-subtitle,
+html.a11y-enabled .section-subtitle,
+html.a11y-enabled .club-line,
+html.a11y-enabled .meta-text,
+html.a11y-enabled .training-meta,
+html.a11y-enabled .workout-meta,
+html.a11y-enabled .profile-label,
+html.a11y-enabled .field-help,
+html.a11y-enabled .form-help,
+html.a11y-enabled p,
+html.a11y-enabled li,
+html.a11y-enabled span,
+html.a11y-enabled small,
+html.a11y-enabled label {
+  color: #111111 !important;
+}
+
+html.a11y-enabled .hero-stats,
+html.a11y-enabled .messages,
+html.a11y-enabled .chart-card,
+html.a11y-enabled .progress-bar-track,
+html.a11y-enabled .schedule-filters,
+html.a11y-enabled .tab-panels {
+  box-shadow: none !important;
+}
+
+html.a11y-enabled .hero-banner img,
+html.a11y-enabled .hero-banner::before,
+html.a11y-enabled .hero-banner::after {
+  display: none !important;
+}
+
+html.a11y-enabled .level-chip,
+html.a11y-enabled .trainer-tag,
+html.a11y-enabled .status-badge,
+html.a11y-enabled .pill,
+html.a11y-enabled .workout-badge,
+html.a11y-enabled .membership-badge {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
+
+html.a11y-enabled .brand-icon {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.a11y-enabled .header-register {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff !important;
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+html.a11y-enabled img {
+  filter: grayscale(100%) contrast(1.12);
+}
+
+html.a11y-enabled :focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 3px;
+}
+
+
+
+@media (max-width: 1199px) {
+  .site-width { width: min(100%, calc(100% - 32px)); }
+  .header-inner { gap: 18px; }
+  .hero-banner, .hero-inner { min-height: 560px; height: auto; }
+  .hero-content, .hero-copy, .hero-stats { width: 100%; max-width: 620px; }
+  .hero-content h1 { font-size: 52px; }
+  .page-heading h1, .page-title { font-size: 48px; }
+  .section-title { font-size: 40px; }
+  .card-grid-3, .pricing-grid, .trainer-grid, .dashboard-hero, .membership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .advantages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .club-row { grid-template-columns: 1fr; }
+  .club-row-media { min-height: 340px; }
+  .schedule-item {
+    grid-template-columns: 110px minmax(0, 1fr) 180px;
+    grid-template-areas:
+      'time main availability'
+      'time secondary action';
+    align-items: start;
+  }
+  .schedule-time { grid-area: time; }
+  .schedule-main { grid-area: main; }
+  .schedule-secondary { grid-area: secondary; }
+  .schedule-availability { grid-area: availability; }
+  .schedule-item > .btn, .schedule-item > .btn-disabled, .schedule-item > .btn-muted { grid-area: action; justify-self: end; }
+  .detail-layout { grid-template-columns: 1fr; }
+  .booking-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 991px) {
+  .site-header { position: static; }
+  .header-inner {
+    height: auto;
+    padding: 14px 0;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+  .main-nav a { flex: 0 0 auto; }
+  .header-user { margin-left: 0; }
+  .hero-banner { min-height: 0; }
+  .hero-inner {
+    min-height: 0;
+    padding: 72px 0 84px;
+    align-items: flex-end;
+  }
+  .hero-content h1 { font-size: 44px; }
+  .hero-copy { font-size: 16px; }
+  .hero-actions, .inline-actions, .filter-actions, .schedule-book-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-stats, .filter-grid, .dashboard-hero, .membership-grid, .card-grid-3, .pricing-grid, .trainer-grid, .advantages-grid, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-section { min-height: auto; }
+  .page-heading h1, .page-title { font-size: 40px; }
+  .section-title, .faq-title { font-size: 34px; }
+  .home-section--alt { margin-top: 48px; padding: 60px 0; }
+  .home-section--cta { padding: 72px 0 84px; }
+  .home-section--cta p, .faq-wrap { width: 100%; }
+  .schedule-item {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'time'
+      'main'
+      'secondary'
+      'availability'
+      'action';
+  }
+  .schedule-time { border-right: 0; border-bottom: 1px solid #ebecef; padding-right: 0; padding-bottom: 16px; }
+  .schedule-item > .btn, .schedule-item > .btn-disabled, .schedule-item > .btn-muted { justify-self: stretch; width: 100%; }
+  .detail-card { flex-direction: column; align-items: flex-start; }
+  .detail-card h1 { font-size: 40px; }
+  .detail-club-image { width: 100%; min-width: 0; height: 240px; }
+  .schedule-book-meta { grid-template-columns: 1fr; }
+  .auth-card, .generic-card { width: 100%; }
+  .booking-row { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .footer-bottom-links { flex-direction: column; gap: 14px; }
+}
+
+@media (max-width: 767px) {
+  .site-width { width: min(100%, calc(100% - 24px)); }
+  .brand-wordmark { font-size: 14px; }
+  .header-user { width: 100%; justify-content: space-between; }
+  .a11y-toggle { min-height: 38px; padding: 0 10px; font-size: 12px; }
+  .page-section { padding-top: 24px; }
+  .hero-inner { padding: 52px 0 64px; }
+  .hero-content h1 { font-size: 36px; }
+  .hero-copy { padding: 14px 16px; font-size: 15px; }
+  .hero-stats { border-radius: 14px; }
+  .hero-stat { padding: 12px 14px; }
+  .hero-stat strong { font-size: 18px; }
+  .page-heading { margin-bottom: 24px; }
+  .page-heading h1, .page-title { font-size: 34px; }
+  .page-subtitle, .section-subtitle, .page-heading p { font-size: 16px; }
+  .section-title, .faq-title { font-size: 30px; }
+  .workout-card-media, .trainer-card-media { height: 220px; }
+  .club-row-body, .detail-card, .achievement-card, .training-list-card, .sidebar-card, .filter-shell, .pricing-card, .auth-card, .generic-card { padding: 20px; }
+  .club-row-body h2 { font-size: 28px; }
+  .club-line { font-size: 16px; }
+  .schedule-main h3 { font-size: 24px; }
+  .pricing-action { width: 100%; }
+  .dashboard-tabs { gap: 18px; overflow-x: auto; }
+  .dashboard-tab { flex: 0 0 auto; }
+  .stats-card strong { font-size: 26px; }
+  .site-footer { margin-top: 56px; }
+  .footer-inner { padding: 40px 0 20px; }
+}
+
+@media (max-width: 479px) {
+  .main-nav { gap: 8px; }
+  .main-nav a, .header-register { padding: 10px 12px; font-size: 13px; }
+  .user-link { font-size: 13px; }
+  .hero-content h1 { font-size: 31px; }
+  .hero-stats { grid-template-columns: 1fr; border-radius: 14px; }
+  .hero-stat { padding: 12px 14px; }
+  .hero-stat strong { font-size: 18px; }
+
+  .btn, .btn-secondary, .btn-muted, .btn-outline {
+    min-height: 50px;
+    font-size: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .page-heading h1, .page-title { font-size: 30px; }
+  .section-title { font-size: 28px; }
+  .workout-card h3, .trainer-card h3, .pricing-card h3 { font-size: 24px; }
+  .detail-card h1 { font-size: 32px; }
+
+  .schedule-item {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'time' 'main' 'secondary' 'availability' 'action';
+  }
+  .schedule-time {
+    border-right: 0;
+    border-bottom: 1px solid #ebecef;
+    padding-right: 0;
+    padding-bottom: 16px;
+  }
+  .schedule-item > .btn,
+  .schedule-item > .btn-disabled,
+  .schedule-item > .btn-muted {
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .dashboard-tabs { gap: 18px; overflow-x: auto; }
+  .dashboard-tab { flex: 0 0 auto; }
+
+  .footer-bottom, .footer-bottom-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+}
+
+.phone-toggle { margin-left: 2px; }
+
+.site-app { min-height: 100vh; }
+
+
+@media print {
+  .site-header,
+  .site-footer,
+  .back-link,
+  .btn,
+  .btn-secondary,
+  .btn-outline,
+  .btn-muted,
+  .a11y-toggle,
+  #mobileViewToggle {
+    display: none !important;
+  }
+
+  @page {
+    margin: 0;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 1.5cm !important;
+  }
+
+  .page-section,
+  .site-app {
+    padding: 0 !important;
+    min-height: auto !important;
+    background: transparent !important;
+  }
+
+  .detail-layout {
+    display: grid !important;
+    grid-template-columns: 1fr 260px !important; /* Правая колонка чуть уже */
+    gap: 15px !important;
+    align-items: start !important;
+  }
+
+  .detail-card,
+  .achievement-card,
+  .training-list-card,
+  .sidebar-card {
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .detail-card h1 {
+    font-size: 32px !important;
+    margin-bottom: 4px !important;
+  }
+  .detail-avatar {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .detail-card,
+  .achievement-card,
+  .training-list-card,
+  .sidebar-card {
+    width: 100% !important;
+    margin-bottom: 20px !important;
+    padding: 20px !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .site-width {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .training-list li {
+    background: transparent !important;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0 !important;
+  }
+}

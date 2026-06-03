@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <h1>Вход в аккаунт</h1>
+  <form class="auth-form" method="post">
+    {% csrf_token %}
+    {% for field in form %}
+      <label>{{ field.label_tag }}{{ field }}{% if field.errors %}<div class="form-errors">{{ field.errors }}</div>{% endif %}</label>
+    {% endfor %}
+    <button class="btn" type="submit">Войти</button>
+    <a class="btn-secondary" href="{% url 'accounts:register' %}">Создать аккаунт</a>
+  </form>
+</div>
+{% endblock %}

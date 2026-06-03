@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}{{ trainer.full_name }} — FITCLUB{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'trainers:list' %}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M21 12H9"/></svg>
+  Назад
+</a>
+
+<div class="detail-layout">
+  <div class="detail-column">
+    <section class="detail-card">
+      <img class="detail-avatar" src="{{ trainer_ui.avatar_image_url }}" alt="{{ trainer.full_name }}">
+      <div>
+        <h1>{{ trainer.full_name }}</h1>
+        <div class="muted">{{ trainer_ui.experience_label }}</div>
+        <div class="trainer-tags mt-24">
+          {% for tag in trainer_ui.tags %}
+            <span class="trainer-tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="achievement-card">
+      <h2 class="detail-section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10l-1 6a4 4 0 0 1-8 0L7 4Z"/><path d="M5 4H3v2a4 4 0 0 0 4 4"/><path d="M19 4h2v2a4 4 0 0 1-4 4"/></svg>
+        Сертификаты и достижения
+      </h2>
+      <ul class="certificate-list">
+        {% for certificate in trainer_ui.certificates %}
+          <li>{{ certificate }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="training-list-card">
+      <h2 class="detail-section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Ближайшие тренировки
+      </h2>
+      <ul class="training-list">
+        {% for slot in next_slots %}
+          <li>
+            <div>
+              <strong>{{ slot.title }}</strong>
+              <span>{{ slot.start_at|date:"j F, H:i" }} • {{ slot.hall_name }}</span>
+            </div>
+            <span>{{ slot.end_at|time:"H:i" }}</span>
+          </li>
+        {% empty %}
+          <li><span>Пока нет активных тренировок.</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <aside class="sidebar-card">
+    <h2>Информация</h2>
+    <div class="sidebar-meta">
+      <div class="sidebar-meta-item">
+        <small>Клуб</small>
+        <strong>{{ trainer.club.name }}</strong>
+      </div>
+      <div class="sidebar-meta-item">
+        <small>Специализации</small>
+        <span>{{ trainer_ui.tags|join:", " }}</span>
+      </div>
+    </div>
+    <div class="detail-actions"><a class="btn" href="{% url 'schedule:list' %}?trainer={{ trainer.slug }}">Записаться на тренировку</a><a class="btn-muted" href="{% url 'trainers:edit' trainer.slug %}">Редактировать</a><a class="btn-danger" href="{% url 'trainers:delete' trainer.slug %}">Удалить</a></div>
+  </aside>
+</div>
+{% endblock %}

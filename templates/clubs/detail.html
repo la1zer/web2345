@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}{{ club.name }} — FITCLUB{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'clubs:list' %}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M21 12H9"/></svg>
+  Назад
+</a>
+
+<div class="detail-layout detail-layout--club">
+  <div class="detail-column">
+    <section class="detail-card detail-card--club">
+      <img class="detail-club-image" src="{{ club.ui.image_url }}" alt="{{ club.name }}">
+      <div>
+        <h1>{{ club.name }}</h1>
+        <div class="muted">{{ club.city }}, {{ club.address }}</div>
+        <div class="club-lines mt-24">
+          <div class="club-line club-line--accent">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.61 2.63a2 2 0 0 1-.45 2.11L8 9.91a16 16 0 0 0 6.09 6.09l1.45-1.27a2 2 0 0 1 2.11-.45c.85.28 1.73.49 2.63.61A2 2 0 0 1 22 16.92z"/></svg>
+            {{ club.phone }}
+          </div>
+          <div class="club-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            {{ club.email }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="achievement-card">
+      <h2 class="detail-section-title">О клубе</h2>
+      <p class="muted detail-copy">{{ club.description }}</p>
+      <div class="inline-actions mt-24">
+        <a class="btn" href="{% url 'schedule:list' %}?club={{ club.slug }}">Посмотреть расписание</a>
+        <a class="btn-outline" href="{{ club.map_url|default:'#' }}">Построить маршрут</a>
+      </div>
+    </section>
+
+    <section class="training-list-card">
+      <h2 class="detail-section-title">Тренеры клуба</h2>
+      <div class="trainer-grid trainer-grid--compact">
+        {% for trainer in trainers %}
+          <article class="trainer-card trainer-card--compact">
+            <div class="trainer-card-media trainer-card-media--compact">
+              <img src="{{ trainer.ui.list_image_url }}" alt="{{ trainer.full_name }}">
+            </div>
+            <div class="trainer-card-body">
+              <h3>{{ trainer.full_name }}</h3>
+              <p class="muted">{{ trainer.ui.experience_label }}</p>
+              <div class="trainer-tags">
+                {% for tag in trainer.ui.tags|slice:":3" %}<span class="trainer-tag">{{ tag }}</span>{% endfor %}
+              </div>
+              <a class="btn-ghost" href="{{ trainer.get_absolute_url }}">Подробнее ›</a>
+            </div>
+          </article>
+        {% empty %}
+          <div class="no-results">У этого клуба пока нет активных тренеров.</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="sidebar-card">
+    <h2>Информация</h2>
+    <div class="sidebar-meta">
+      <div class="sidebar-meta-item">
+        <small>Тренеров</small>
+        <strong>{{ trainers|length }}</strong>
+      </div>
+      <div class="sidebar-meta-item">
+        <small>Абонементов</small>
+        <span>{{ club.membership_plans.count }}</span>
+      </div>
+      <div class="sidebar-meta-item">
+        <small>Режим работы</small>
+        <span>{{ club.ui.hours }}</span>
+      </div>
+    </div>
+    <a class="btn" href="{% url 'clubs:select' club.slug %}">Выбрать этот клуб</a>
+  </aside>
+</div>
+{% endblock %}

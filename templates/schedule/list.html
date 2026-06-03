@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load core_tags %}
+{% block title %}FITCLUB — Расписание{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <h1>Расписание тренировок</h1>
+  <p>Выберите удобное время и запишитесь на тренировку</p>
+</div>
+
+<form class="filter-shell" method="get" data-auto-submit-form>
+  <div class="filter-header">
+    <h2>Фильтры</h2>
+    <a class="filter-reset" href="{% url 'schedule:list' %}">Сбросить</a>
+  </div>
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="club">Клуб</label>
+      <select name="club" id="club">
+        <option value="">Все клубы</option>
+        {% for club in clubs %}
+          <option value="{{ club.slug }}" {% if selected_club == club.slug %}selected{% endif %}>{{ club.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="direction">Направление</label>
+      <select name="direction" id="direction">
+        <option value="">Все направления</option>
+        {% for direction in directions %}
+          <option value="{{ direction.slug }}" {% if selected_direction == direction.slug %}selected{% endif %}>{{ direction.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="trainer">Тренер</label>
+      <select name="trainer" id="trainer">
+        <option value="">Все тренеры</option>
+        {% for trainer in trainers %}
+          <option value="{{ trainer.slug }}" {% if selected_trainer == trainer.slug %}selected{% endif %}>{{ trainer.full_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="time">Время</label>
+      <select name="time" id="time">
+        <option value="">Любое время</option>
+        <option value="morning" {% if selected_time == 'morning' %}selected{% endif %}>Утро</option>
+        <option value="day" {% if selected_time == 'day' %}selected{% endif %}>День</option>
+        <option value="evening" {% if selected_time == 'evening' %}selected{% endif %}>Вечер</option>
+      </select>
+    </div>
+  </div>
+  <div class="filter-actions">
+    <button class="btn btn-sm" type="submit">Применить</button>
+  </div>
+</form>
+
+<div class="found-label">Найдено тренировок: <strong>{{ found_count }}</strong></div>
+
+<div class="schedule-stack">
+  {% for slot in slots %}
+    <article class="schedule-item">
+      <div class="schedule-time">
+        <small>{{ slot.start_at|date:"j M"|lower }}</small>
+        <strong>{{ slot.start_at|time:"H:i" }}</strong>
+        <span>{{ slot.end_at|time:"H:i" }}</span>
+      </div>
+      <div class="schedule-main">
+        <h3>{{ slot.title }}</h3>
+        <span class="small-tag">{{ slot.category.name }}</span>
+        <div class="training-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>
+          {{ slot.trainer.full_name }}
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="level-chip level-chip--{{ slot.level }}">{{ slot.get_level_display }}</span>
+      </div>
+      <div class="schedule-secondary">
+        <div class="training-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          {{ slot.club.name }}
+        </div>
+        <div class="training-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          {{ slot.hall_name }}
+        </div>
+      </div>
+      <div>
+        <div class="schedule-availability {% if slot.booked_count >= slot.capacity %}schedule-availability--empty{% endif %}">
+          <strong>{% if slot.booked_count >= slot.capacity %}Нет мест{% else %}{{ slot.ui_free_places }} мест{% endif %}</strong>
+          <span>из {{ slot.capacity }}</span>
+        </div>
+        <div class="mt-24 text-right">
+          {% if slot.booked_count >= slot.capacity %}
+            <button class="btn-disabled" type="button" disabled>Нет мест</button>
+          {% else %}
+            <a class="btn" href="{% url 'schedule:book' slot.pk %}?back={{ request.get_full_path|urlencode }}">Записаться</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% empty %}
+    <div class="no-results">По выбранным фильтрам занятий не найдено.</div>
+  {% endfor %}
+</div>
+
+{% include 'includes/pagination.html' with page_obj=page_obj %}
+{% endblock %}
